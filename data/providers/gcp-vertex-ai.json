@@ -38,14 +38,24 @@
       "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations",
       "type": "model-matrix",
       "monitor": true,
-      "watchKeywords": ["europe-west2", "gemini-4-argon", "gemini-3.5-flash", "gemini-2.5-flash"]
+      "watchKeywords": [
+        "europe-west2",
+        "gemini-4-argon",
+        "gemini-3.5-flash",
+        "gemini-2.5-flash"
+      ]
     },
     {
       "label": "Anthropic Claude Models on Vertex AI (Regional Support)",
       "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/partner-models/use-claude",
       "type": "model-matrix",
       "monitor": true,
-      "watchKeywords": ["europe-west2", "europe-west1", "global", "Claude"]
+      "watchKeywords": [
+        "europe-west2",
+        "europe-west1",
+        "global",
+        "Claude"
+      ]
     }
   ],
   "models": [
@@ -53,13 +63,20 @@
       "id": "gemini-4-argon",
       "name": "Gemini 4 Argon",
       "family": "Google",
-      "modalities": ["chat", "reasoning", "multimodal", "code"],
+      "modalities": [
+        "multimodal",
+        "code",
+        "reasoning",
+        "chat"
+      ],
       "billingModel": "payg",
       "ukInference": "confirmed",
       "deploymentType": "Pay-as-you-go single-region endpoint (europe-west2)",
-      "regions": ["europe-west2"],
+      "regions": [
+        "europe-west2"
+      ],
       "status": "available",
-      "notes": "Verified live in Google Cloud's London (`europe-west2`) endpoint table. Unified 1M context window with configurable thinking levels.",
+      "notes": "Parsed live from Google Cloud's London (`europe-west2`) endpoint locations table.",
       "source": "script",
       "lastVerified": "2026-12-02"
     },
@@ -67,13 +84,20 @@
       "id": "gemini-3.5-flash",
       "name": "Gemini 3.5 Flash",
       "family": "Google",
-      "modalities": ["chat", "reasoning", "multimodal", "code"],
+      "modalities": [
+        "multimodal",
+        "code",
+        "reasoning",
+        "chat"
+      ],
       "billingModel": "payg",
       "ukInference": "confirmed",
       "deploymentType": "Pay-as-you-go single-region endpoint (europe-west2)",
-      "regions": ["europe-west2"],
+      "regions": [
+        "europe-west2"
+      ],
       "status": "available",
-      "notes": "Verified live in Google Cloud's London (`europe-west2`) endpoint table.",
+      "notes": "Parsed live from Google Cloud's London (`europe-west2`) endpoint locations table.",
       "source": "script",
       "lastVerified": "2026-12-02"
     },
@@ -81,13 +105,20 @@
       "id": "gemini-2.5-flash",
       "name": "Gemini 2.5 Flash",
       "family": "Google",
-      "modalities": ["chat", "reasoning", "multimodal", "code"],
+      "modalities": [
+        "multimodal",
+        "code",
+        "reasoning",
+        "chat"
+      ],
       "billingModel": "payg",
       "ukInference": "confirmed",
       "deploymentType": "Pay-as-you-go single-region endpoint (europe-west2)",
-      "regions": ["europe-west2"],
+      "regions": [
+        "europe-west2"
+      ],
       "status": "available",
-      "notes": "Verified live in Google Cloud's London (`europe-west2`) endpoint table.",
+      "notes": "Parsed live from Google Cloud's London (`europe-west2`) endpoint locations table.",
       "source": "script",
       "lastVerified": "2026-12-02"
     },
@@ -95,41 +126,56 @@
       "id": "gemini-embedding-001",
       "name": "Gemini Embedding",
       "family": "Google",
-      "modalities": ["embedding"],
+      "modalities": [
+        "embedding",
+        "multimodal",
+        "code"
+      ],
       "billingModel": "payg",
       "ukInference": "confirmed",
       "deploymentType": "Pay-as-you-go single-region endpoint (europe-west2)",
-      "regions": ["europe-west2"],
+      "regions": [
+        "europe-west2"
+      ],
       "status": "available",
-      "notes": "Verified live in Google Cloud's London (`europe-west2`) endpoint table.",
+      "notes": "Parsed live from Google Cloud's London (`europe-west2`) endpoint locations table.",
       "source": "script",
       "lastVerified": "2026-12-02"
     },
     {
-      "id": "text-embedding",
+      "id": "embeddings-for-text",
       "name": "Embeddings for Text",
       "family": "Google",
-      "modalities": ["embedding"],
+      "modalities": [
+        "embedding"
+      ],
       "billingModel": "payg",
       "ukInference": "confirmed",
       "deploymentType": "Pay-as-you-go single-region endpoint (europe-west2)",
-      "regions": ["europe-west2"],
+      "regions": [
+        "europe-west2"
+      ],
       "status": "available",
-      "notes": "Verified live in Google Cloud's London (`europe-west2`) endpoint table.",
+      "notes": "Parsed live from Google Cloud's London (`europe-west2`) endpoint locations table.",
       "source": "script",
       "lastVerified": "2026-12-02"
     },
     {
-      "id": "multimodal-embedding",
+      "id": "embeddings-for-multimodal",
       "name": "Embeddings for Multimodal",
       "family": "Google",
-      "modalities": ["embedding", "multimodal"],
+      "modalities": [
+        "embedding",
+        "multimodal"
+      ],
       "billingModel": "payg",
       "ukInference": "confirmed",
       "deploymentType": "Pay-as-you-go single-region endpoint (europe-west2)",
-      "regions": ["europe-west2"],
+      "regions": [
+        "europe-west2"
+      ],
       "status": "available",
-      "notes": "Verified live in Google Cloud's London (`europe-west2`) endpoint table.",
+      "notes": "Parsed live from Google Cloud's London (`europe-west2`) endpoint locations table.",
       "source": "script",
       "lastVerified": "2026-12-02"
     },
@@ -137,13 +183,17 @@
       "id": "chirp-3-hd-voices",
       "name": "Chirp 3: HD Voices",
       "family": "Google",
-      "modalities": ["audio"],
+      "modalities": [
+        "audio"
+      ],
       "billingModel": "payg",
       "ukInference": "confirmed",
       "deploymentType": "Pay-as-you-go single-region endpoint (europe-west2)",
-      "regions": ["europe-west2"],
+      "regions": [
+        "europe-west2"
+      ],
       "status": "available",
-      "notes": "Speech synthesis verified live in Google Cloud's London (`europe-west2`) endpoint table.",
+      "notes": "Parsed live from Google Cloud's London (`europe-west2`) endpoint locations table.",
       "source": "script",
       "lastVerified": "2026-12-02"
     },
@@ -151,13 +201,17 @@
       "id": "chirp-3-instant-custom-voice",
       "name": "Chirp 3: Instant Custom Voice",
       "family": "Google",
-      "modalities": ["audio"],
+      "modalities": [
+        "audio"
+      ],
       "billingModel": "payg",
       "ukInference": "confirmed",
       "deploymentType": "Pay-as-you-go single-region endpoint (europe-west2)",
-      "regions": ["europe-west2"],
+      "regions": [
+        "europe-west2"
+      ],
       "status": "available",
-      "notes": "Custom voice synthesis verified live in Google Cloud's London (`europe-west2`) endpoint table.",
+      "notes": "Parsed live from Google Cloud's London (`europe-west2`) endpoint locations table.",
       "source": "script",
       "lastVerified": "2026-12-02"
     }

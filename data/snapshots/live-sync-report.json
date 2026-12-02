@@ -1,13 +1,16 @@
 {
-  "runAt": "2026-12-02T19:32:06.612Z",
-  "apply": false,
+  "runAt": "2026-12-02T19:46:04.280Z",
+  "apply": true,
   "policy": "UK-resident pay-as-you-go (PAYG / On-Demand / Standard Regional) only; excludes provisioned throughput and dedicated clusters.",
   "providers": {
     "gcp-vertex-ai": {
       "status": "ok",
       "method": "html-table-parse",
       "count": 8,
-      "merged": null,
+      "merged": {
+        "manualKept": 0,
+        "scriptSynced": 8
+      },
       "models": [
         "gemini-4-argon",
         "gemini-3.5-flash",
@@ -23,7 +26,10 @@
       "status": "ok",
       "method": "html-table-parse",
       "count": 4,
-      "merged": null,
+      "merged": {
+        "manualKept": 0,
+        "scriptSynced": 4
+      },
       "models": [
         "gpt-4.1-mini",
         "gpt-4o",
@@ -35,7 +41,10 @@
       "status": "ok",
       "method": "live-json-api",
       "count": 5,
-      "merged": null,
+      "merged": {
+        "manualKept": 0,
+        "scriptSynced": 5
+      },
       "models": [
         "ibm/granite-embedding-278m-multilingual",
         "intfloat/multilingual-e5-large",

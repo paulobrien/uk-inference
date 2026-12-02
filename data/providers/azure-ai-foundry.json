@@ -43,77 +43,111 @@
       "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability",
       "type": "model-matrix",
       "monitor": true,
-      "watchKeywords": ["uksouth", "Standard/Regional", "gpt-4o", "gpt-4.1-mini"]
+      "watchKeywords": [
+        "uksouth",
+        "Standard/Regional",
+        "gpt-4o",
+        "gpt-4.1-mini"
+      ]
     },
     {
       "label": "Models Sold Directly by Azure (Overview)",
       "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure",
       "type": "model-matrix",
       "monitor": true,
-      "watchKeywords": ["UK South", "Standard", "gpt-4o"]
+      "watchKeywords": [
+        "UK South",
+        "Standard",
+        "gpt-4o"
+      ]
     },
     {
       "label": "Deployment Types (Standard vs Global vs Data Zone)",
       "url": "https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/deployment-types",
       "type": "residency-docs",
       "monitor": true,
-      "watchKeywords": ["Global Standard", "Data Zone", "Standard", "data processing"]
+      "watchKeywords": [
+        "Global Standard",
+        "Data Zone",
+        "Standard",
+        "data processing"
+      ]
     }
   ],
   "models": [
     {
       "id": "gpt-4.1-mini",
-      "name": "GPT-4.1 mini (2025-04-14)",
+      "name": "gpt-4.1-mini (2025-04-14)",
       "family": "OpenAI",
-      "modalities": ["chat", "multimodal", "code"],
+      "modalities": [
+        "multimodal",
+        "code",
+        "chat"
+      ],
       "billingModel": "payg",
       "ukInference": "confirmed",
       "deploymentType": "Standard/Regional PAYG (uksouth)",
-      "regions": ["uksouth"],
+      "regions": [
+        "uksouth"
+      ],
       "status": "available",
-      "notes": "Verified live in Microsoft Learn's `Standard/Regional` table for `uksouth`. Select `Standard` (not `Global Standard`).",
+      "notes": "Parsed live from Microsoft Learn's Standard/Regional table (uksouth). Select Standard, not Global Standard.",
       "source": "script",
       "lastVerified": "2026-12-02"
     },
     {
       "id": "gpt-4o",
-      "name": "GPT-4o (2024-11-20)",
+      "name": "gpt-4o (2024-11-20)",
       "family": "OpenAI",
-      "modalities": ["chat", "multimodal", "code"],
+      "modalities": [
+        "multimodal",
+        "code",
+        "chat"
+      ],
       "billingModel": "payg",
       "ukInference": "confirmed",
       "deploymentType": "Standard/Regional PAYG (uksouth)",
-      "regions": ["uksouth"],
+      "regions": [
+        "uksouth"
+      ],
       "status": "available",
-      "notes": "Verified live in Microsoft Learn's `Standard/Regional` table for `uksouth`. Select `Standard` (not `Global Standard`).",
+      "notes": "Parsed live from Microsoft Learn's Standard/Regional table (uksouth). Select Standard, not Global Standard.",
       "source": "script",
       "lastVerified": "2026-12-02"
     },
     {
       "id": "text-embedding-3-large",
-      "name": "text-embedding-3-large (v1)",
+      "name": "text-embedding-3-large (1)",
       "family": "OpenAI",
-      "modalities": ["embedding"],
+      "modalities": [
+        "embedding"
+      ],
       "billingModel": "payg",
       "ukInference": "confirmed",
       "deploymentType": "Standard/Regional PAYG (uksouth)",
-      "regions": ["uksouth"],
+      "regions": [
+        "uksouth"
+      ],
       "status": "available",
-      "notes": "Verified live in Microsoft Learn's `Standard/Regional` table for `uksouth`.",
+      "notes": "Parsed live from Microsoft Learn's Standard/Regional table (uksouth). Select Standard, not Global Standard.",
       "source": "script",
       "lastVerified": "2026-12-02"
     },
     {
       "id": "text-embedding-ada-002",
-      "name": "text-embedding-ada-002 (v2)",
+      "name": "text-embedding-ada-002 (2)",
       "family": "OpenAI",
-      "modalities": ["embedding"],
+      "modalities": [
+        "embedding"
+      ],
       "billingModel": "payg",
       "ukInference": "confirmed",
       "deploymentType": "Standard/Regional PAYG (uksouth)",
-      "regions": ["uksouth"],
+      "regions": [
+        "uksouth"
+      ],
       "status": "available",
-      "notes": "Verified live in Microsoft Learn's `Standard/Regional` table for `uksouth`.",
+      "notes": "Parsed live from Microsoft Learn's Standard/Regional table (uksouth). Select Standard, not Global Standard.",
       "source": "script",
       "lastVerified": "2026-12-02"
     }

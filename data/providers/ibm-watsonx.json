@@ -36,68 +36,37 @@
       "url": "https://eu-gb.ml.cloud.ibm.com/ml/v1/foundation_model_specs?version=2024-09-16",
       "type": "api-docs",
       "monitor": true,
-      "watchKeywords": ["granite", "llama", "mistral"]
+      "watchKeywords": [
+        "granite",
+        "llama",
+        "mistral"
+      ]
     },
     {
       "label": "Regional Availability of Services and Features",
       "url": "https://www.ibm.com/docs/en/watsonx/saas?topic=overview-regional-availability-services-features",
       "type": "residency-docs",
       "monitor": true,
-      "watchKeywords": ["London", "eu-gb"]
+      "watchKeywords": [
+        "London",
+        "eu-gb"
+      ]
     }
   ],
   "models": [
     {
-      "id": "meta-llama/llama-4-maverick-17b-128e-instruct-fp8",
-      "name": "Meta Llama 4 Maverick 17B-128E Instruct FP8",
-      "family": "Meta",
-      "modalities": ["chat", "multimodal", "code"],
-      "billingModel": "payg",
-      "ukInference": "confirmed",
-      "deploymentType": "Managed Pay-per-token (eu-gb)",
-      "regions": ["eu-gb"],
-      "status": "available",
-      "notes": "Verified live from `eu-gb.ml.cloud.ibm.com/ml/v1/foundation_model_specs`.",
-      "source": "script",
-      "lastVerified": "2026-12-02"
-    },
-    {
-      "id": "meta-llama/llama-3-3-70b-instruct",
-      "name": "Meta Llama 3.3 70B Instruct",
-      "family": "Meta",
-      "modalities": ["chat", "code"],
-      "billingModel": "payg",
-      "ukInference": "confirmed",
-      "deploymentType": "Managed Pay-per-token (eu-gb)",
-      "regions": ["eu-gb"],
-      "status": "available",
-      "notes": "Verified live from `eu-gb.ml.cloud.ibm.com/ml/v1/foundation_model_specs`.",
-      "source": "script",
-      "lastVerified": "2026-12-02"
-    },
-    {
-      "id": "mistralai/mistral-small-3-1-24b-instruct-2503",
-      "name": "Mistral Small 3.1 24B Instruct",
-      "family": "Mistral",
-      "modalities": ["chat", "multimodal", "code"],
-      "billingModel": "payg",
-      "ukInference": "confirmed",
-      "deploymentType": "Managed Pay-per-token (eu-gb)",
-      "regions": ["eu-gb"],
-      "status": "available",
-      "notes": "Verified live from `eu-gb.ml.cloud.ibm.com/ml/v1/foundation_model_specs`.",
-      "source": "script",
-      "lastVerified": "2026-12-02"
-    },
-    {
       "id": "ibm/granite-embedding-278m-multilingual",
-      "name": "IBM Granite Embedding 278M Multilingual",
+      "name": "granite-embedding-278m-multilingual",
       "family": "IBM",
-      "modalities": ["embedding"],
+      "modalities": [
+        "embedding"
+      ],
       "billingModel": "payg",
       "ukInference": "confirmed",
       "deploymentType": "Managed Pay-per-token (eu-gb)",
-      "regions": ["eu-gb"],
+      "regions": [
+        "eu-gb"
+      ],
       "status": "available",
       "notes": "Verified live from `eu-gb.ml.cloud.ibm.com/ml/v1/foundation_model_specs`.",
       "source": "script",
@@ -105,13 +74,74 @@
     },
     {
       "id": "intfloat/multilingual-e5-large",
-      "name": "Multilingual E5 Large",
-      "family": "Open-Weight",
-      "modalities": ["embedding"],
+      "name": "multilingual-e5-large",
+      "family": "intfloat",
+      "modalities": [
+        "chat"
+      ],
       "billingModel": "payg",
       "ukInference": "confirmed",
       "deploymentType": "Managed Pay-per-token (eu-gb)",
-      "regions": ["eu-gb"],
+      "regions": [
+        "eu-gb"
+      ],
+      "status": "available",
+      "notes": "Verified live from `eu-gb.ml.cloud.ibm.com/ml/v1/foundation_model_specs`.",
+      "source": "script",
+      "lastVerified": "2026-12-02"
+    },
+    {
+      "id": "meta-llama/llama-3-3-70b-instruct",
+      "name": "llama-3-3-70b-instruct",
+      "family": "Meta",
+      "modalities": [
+        "chat",
+        "code"
+      ],
+      "billingModel": "payg",
+      "ukInference": "confirmed",
+      "deploymentType": "Managed Pay-per-token (eu-gb)",
+      "regions": [
+        "eu-gb"
+      ],
+      "status": "available",
+      "notes": "Verified live from `eu-gb.ml.cloud.ibm.com/ml/v1/foundation_model_specs`.",
+      "source": "script",
+      "lastVerified": "2026-12-02"
+    },
+    {
+      "id": "meta-llama/llama-4-maverick-17b-128e-instruct-fp8",
+      "name": "llama-4-maverick-17b-128e-instruct-fp8",
+      "family": "Meta",
+      "modalities": [
+        "chat",
+        "code"
+      ],
+      "billingModel": "payg",
+      "ukInference": "confirmed",
+      "deploymentType": "Managed Pay-per-token (eu-gb)",
+      "regions": [
+        "eu-gb"
+      ],
+      "status": "available",
+      "notes": "Verified live from `eu-gb.ml.cloud.ibm.com/ml/v1/foundation_model_specs`.",
+      "source": "script",
+      "lastVerified": "2026-12-02"
+    },
+    {
+      "id": "mistralai/mistral-small-3-1-24b-instruct-2503",
+      "name": "mistral-small-3-1-24b-instruct-2503",
+      "family": "Mistral",
+      "modalities": [
+        "chat",
+        "code"
+      ],
+      "billingModel": "payg",
+      "ukInference": "confirmed",
+      "deploymentType": "Managed Pay-per-token (eu-gb)",
+      "regions": [
+        "eu-gb"
+      ],
       "status": "available",
       "notes": "Verified live from `eu-gb.ml.cloud.ibm.com/ml/v1/foundation_model_specs`.",
       "source": "script",
