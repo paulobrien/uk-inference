@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UK Inference Status: UK-resident AI providers and models</title>
+  <meta name="description" content="Registry of AI inference providers and models where data at rest and model inference processing remain inside the United Kingdom." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-cluster">
+        <a class="wordmark" href="./" aria-label="UK Inference Status home">
+          <span class="wordmark-glyph" aria-hidden="true"></span>
+          <span>UK Inference</span>
+        </a>
+        <span class="freshness-note" id="freshness-pill" role="status">Loading</span>
+      </div>
+
+      <nav class="topbar-actions" aria-label="Primary utilities">
+        <a id="json-feed-link" class="top-link" href="./api/uk-inference.json" target="_blank" rel="noopener">JSON feed</a>
+        <a id="repo-link" class="top-link" href="#" target="_blank" rel="noopener" hidden>GitHub repo</a>
+        <button id="theme-toggle" class="key key-sm" type="button" aria-label="Toggle colour theme">Dark mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="intro-band" aria-label="UK inference overview">
+    <div class="field-backdrop" aria-hidden="true">
+      <canvas id="uk-field-canvas" class="field-canvas"></canvas>
+    </div>
+    <div class="container intro-inner">
+      <div class="intro-main">
+        <h1 id="site-title">UK Inference Status</h1>
+        <p id="site-tagline" class="intro-lead">
+          Tracking AI inference providers and models where data and processing remain inside the United Kingdom.
+        </p>
+        <div class="cmd-strip cut-sm">
+          <code class="cmd-code" id="quick-cmd">curl -s ./api/uk-inference.json | jq '.providers[].id'</code>
+          <button type="button" class="key key-xs" id="copy-cmd-btn">Copy</button>
+        </div>
+      </div>
+
+      <dl class="timestamps" aria-label="Verification timestamps">
+        <div class="ts-item">
+          <dt>Last build</dt>
+          <dd><time id="meta-built-at">Pending</time></dd>
+        </div>
+        <div class="ts-item">
+          <dt>Manual review</dt>
+          <dd><time id="meta-verified-at">Pending</time></dd>
+        </div>
+        <div class="ts-item">
+          <dt>Source check</dt>
+          <dd><time id="meta-checked-at">Not yet run</time></dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="container">
+      <dl class="stat-ledger" aria-label="Registry summary figures">
+        <div class="stat-col">
+          <dt>UK inference providers</dt>
+          <dd class="stat-figure" id="kpi-uk-providers">0</dd>
+          <dd class="stat-sub" id="kpi-sovereign-sub">Loading breakdown</dd>
+        </div>
+        <div class="stat-col">
+          <dt>Confirmed UK models</dt>
+          <dd class="stat-figure" id="kpi-uk-models">0</dd>
+          <dd class="stat-sub" id="kpi-total-models-sub">Loading count</dd>
+        </div>
+        <div class="stat-col">
+          <dt>Compliance warnings</dt>
+          <dd class="stat-figure" id="kpi-warning-providers">0</dd>
+          <dd class="stat-sub">Storage only or global routing</dd>
+        </div>
+        <div class="stat-col">
+          <dt>Monitored sources</dt>
+          <dd class="stat-figure" id="kpi-sources">0</dd>
+          <dd class="stat-sub" id="kpi-changed-sources">Official docs and live APIs</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <main class="container workspace">
+    <section class="controls-area" aria-label="Views and filters">
+      <div class="tray cut" role="tablist" aria-label="Registry views">
+        <button class="tab active" type="button" role="tab" aria-selected="true" data-view="providers">
+          <span class="tab-index" aria-hidden="true">1</span>
+          <span class="tab-label">Providers</span>
+          <span class="tab-count" id="tab-count-providers">0</span>
+        </button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-view="models">
+          <span class="tab-index" aria-hidden="true">2</span>
+          <span class="tab-label">Model matrix</span>
+          <span class="tab-count" id="tab-count-models">0</span>
+        </button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-view="sources">
+          <span class="tab-index" aria-hidden="true">3</span>
+          <span class="tab-label">Sources and guide</span>
+          <span class="tab-count" id="tab-count-sources">0</span>
+        </button>
+      </div>
+
+      <div class="filter-bar cut-sm" id="filter-bar">
+        <label class="search-wrap" for="search-input">
+          <span class="visually-hidden">Search models, providers, or regions</span>
+          <input
+            type="search"
+            id="search-input"
+            name="q"
+            placeholder="Filter models, providers, or regions (Argon, Claude, eu-west-2, uksouth)"
+            autocomplete="off"
+          />
+          <kbd class="kbd-hint" aria-hidden="true">/</kbd>
+        </label>
+
+        <select id="status-filter" name="status" aria-label="Filter by UK residency status">
+          <option value="all">All residency statuses</option>
+          <option value="uk-sovereign">UK sovereign</option>
+          <option value="uk-regional-inference">UK regional inference</option>
+          <option value="uk-any">All UK confirmed</option>
+          <option value="warnings">Warnings and non-UK</option>
+        </select>
+
+        <select id="family-filter" name="family" aria-label="Filter by model family">
+          <option value="all">All families</option>
+        </select>
+
+        <select id="modality-filter" name="modality" aria-label="Filter by modality">
+          <option value="all">All modalities</option>
+          <option value="chat">Chat</option>
+          <option value="reasoning">Reasoning</option>
+          <option value="multimodal">Multimodal</option>
+          <option value="code">Code</option>
+          <option value="embedding">Embeddings</option>
+        </select>
+
+        <label class="toggle-control" for="strict-uk-toggle">
+          <input type="checkbox" id="strict-uk-toggle" name="strict" />
+          <span>Strict UK only</span>
+        </label>
+
+        <button type="button" id="reset-filters" class="key key-sm">Reset</button>
+      </div>
+    </section>
+
+    <section id="view-providers" class="view-section" aria-live="polite"></section>
+    <section id="view-models" class="view-section" aria-live="polite" hidden></section>
+    <section id="view-sources" class="view-section" hidden></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p id="site-disclaimer" class="footer-note"></p>
+      <p class="footer-meta">
+        Static GitHub Pages registry. Edit provider files in <code>data/providers/*.json</code> or run <code>npm run update</code>.
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

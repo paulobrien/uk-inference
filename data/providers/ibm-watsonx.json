@@ -1,0 +1,123 @@
+{
+  "id": "ibm-watsonx",
+  "name": "IBM watsonx.ai",
+  "vendor": "IBM",
+  "category": "enterprise-cloud",
+  "ukResidencyStatus": "uk-regional-inference",
+  "summary": "Enterprise AI studio with a dedicated London (eu-gb) regional endpoint supporting managed pay-per-token inference for Meta Llama, Mistral, and IBM Granite embedding models.",
+  "jurisdiction": "United States (IBM UK Ltd / IBM Cloud eu-gb London)",
+  "regions": [
+    {
+      "code": "eu-gb",
+      "location": "London, UK",
+      "endpoint": "https://eu-gb.ml.cloud.ibm.com",
+      "status": "active"
+    }
+  ],
+  "residencyGuarantee": {
+    "dataAtRestInUk": true,
+    "inferenceInUk": true,
+    "zeroDataRetention": "default",
+    "notes": "Workspaces provisioned in IBM Cloud London (`eu-gb`) process API requests via `https://eu-gb.ml.cloud.ibm.com` with UK data residency."
+  },
+  "gotchas": [
+    "Dedicated hourly 'Deploy on Demand' GPU models are excluded from this registry under our pay-as-you-go policy; only live managed pay-per-token models in `eu-gb` are listed.",
+    "Verify model deprecation windows directly in the `foundation_model_specs` API response, as IBM enforces strict model retirement dates."
+  ],
+  "pricingNote": "Pay-per-token (Resource Units) for managed foundation models in `eu-gb`.",
+  "automation": {
+    "fetcher": "ibm-watsonx-api",
+    "commandHint": "npm run sync-live (queries live public JSON from eu-gb.ml.cloud.ibm.com)",
+    "notes": "IBM exposes a public JSON endpoint (`foundation_model_specs`) on `eu-gb.ml.cloud.ibm.com` that `scripts/sync-live.mjs` queries directly with zero credentials."
+  },
+  "sources": [
+    {
+      "label": "IBM watsonx.ai London Foundation Model Specs API (Live JSON)",
+      "url": "https://eu-gb.ml.cloud.ibm.com/ml/v1/foundation_model_specs?version=2024-09-16",
+      "type": "api-docs",
+      "monitor": true,
+      "watchKeywords": ["granite", "llama", "mistral"]
+    },
+    {
+      "label": "Regional Availability of Services and Features",
+      "url": "https://www.ibm.com/docs/en/watsonx/saas?topic=overview-regional-availability-services-features",
+      "type": "residency-docs",
+      "monitor": true,
+      "watchKeywords": ["London", "eu-gb"]
+    }
+  ],
+  "models": [
+    {
+      "id": "meta-llama/llama-4-maverick-17b-128e-instruct-fp8",
+      "name": "Meta Llama 4 Maverick 17B-128E Instruct FP8",
+      "family": "Meta",
+      "modalities": ["chat", "multimodal", "code"],
+      "billingModel": "payg",
+      "ukInference": "confirmed",
+      "deploymentType": "Managed Pay-per-token (eu-gb)",
+      "regions": ["eu-gb"],
+      "status": "available",
+      "notes": "Verified live from `eu-gb.ml.cloud.ibm.com/ml/v1/foundation_model_specs`.",
+      "source": "script",
+      "lastVerified": "2026-12-02"
+    },
+    {
+      "id": "meta-llama/llama-3-3-70b-instruct",
+      "name": "Meta Llama 3.3 70B Instruct",
+      "family": "Meta",
+      "modalities": ["chat", "code"],
+      "billingModel": "payg",
+      "ukInference": "confirmed",
+      "deploymentType": "Managed Pay-per-token (eu-gb)",
+      "regions": ["eu-gb"],
+      "status": "available",
+      "notes": "Verified live from `eu-gb.ml.cloud.ibm.com/ml/v1/foundation_model_specs`.",
+      "source": "script",
+      "lastVerified": "2026-12-02"
+    },
+    {
+      "id": "mistralai/mistral-small-3-1-24b-instruct-2503",
+      "name": "Mistral Small 3.1 24B Instruct",
+      "family": "Mistral",
+      "modalities": ["chat", "multimodal", "code"],
+      "billingModel": "payg",
+      "ukInference": "confirmed",
+      "deploymentType": "Managed Pay-per-token (eu-gb)",
+      "regions": ["eu-gb"],
+      "status": "available",
+      "notes": "Verified live from `eu-gb.ml.cloud.ibm.com/ml/v1/foundation_model_specs`.",
+      "source": "script",
+      "lastVerified": "2026-12-02"
+    },
+    {
+      "id": "ibm/granite-embedding-278m-multilingual",
+      "name": "IBM Granite Embedding 278M Multilingual",
+      "family": "IBM",
+      "modalities": ["embedding"],
+      "billingModel": "payg",
+      "ukInference": "confirmed",
+      "deploymentType": "Managed Pay-per-token (eu-gb)",
+      "regions": ["eu-gb"],
+      "status": "available",
+      "notes": "Verified live from `eu-gb.ml.cloud.ibm.com/ml/v1/foundation_model_specs`.",
+      "source": "script",
+      "lastVerified": "2026-12-02"
+    },
+    {
+      "id": "intfloat/multilingual-e5-large",
+      "name": "Multilingual E5 Large",
+      "family": "Open-Weight",
+      "modalities": ["embedding"],
+      "billingModel": "payg",
+      "ukInference": "confirmed",
+      "deploymentType": "Managed Pay-per-token (eu-gb)",
+      "regions": ["eu-gb"],
+      "status": "available",
+      "notes": "Verified live from `eu-gb.ml.cloud.ibm.com/ml/v1/foundation_model_specs`.",
+      "source": "script",
+      "lastVerified": "2026-12-02"
+    }
+  ],
+  "lastVerified": "2026-12-02",
+  "verifiedBy": "Live JSON query of IBM watsonx eu-gb foundation_model_specs API"
+}

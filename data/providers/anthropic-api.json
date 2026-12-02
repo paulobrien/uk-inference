@@ -1,0 +1,45 @@
+{
+  "id": "anthropic-api",
+  "name": "Anthropic Direct API",
+  "vendor": "Anthropic",
+  "category": "direct-lab",
+  "ukResidencyStatus": "no-uk-inference",
+  "summary": "NO UK INFERENCE: The first-party Anthropic API currently supports only `global` and `us` values for `inference_geo` and `us` for workspace storage. No models are listed here; to run Claude with UK PAYG inference, use Amazon Bedrock (`eu-west-2` London).",
+  "jurisdiction": "United States (Anthropic PBC)",
+  "regions": [
+    {
+      "code": "none-uk",
+      "location": "No UK Region (US / Global only)",
+      "endpoint": "https://api.anthropic.com/v1",
+      "status": "unavailable"
+    }
+  ],
+  "residencyGuarantee": {
+    "dataAtRestInUk": false,
+    "inferenceInUk": false,
+    "zeroDataRetention": "enterprise-only",
+    "notes": "First-party Anthropic API offers `inference_geo: 'us'` (with a 1.1x multiplier on newer models) or `'global'`. Neither `uk` nor `eu` is supported on the direct API."
+  },
+  "gotchas": [
+    "The `inference_geo` parameter only accepts `'global'` or `'us'` — there is no `'uk'` option.",
+    "For UK-resident Claude PAYG inference, route through Amazon Bedrock in `eu-west-2` (London) using direct single-region model IDs (not `eu.` cross-region profiles)."
+  ],
+  "pricingNote": "US-only inference carries a 1.1x multiplier on newer Claude models; UK regional inference is only available via cloud partners.",
+  "automation": {
+    "fetcher": "docs-monitor",
+    "commandHint": "Monitor Anthropic Data Residency docs for UK geo-inference additions",
+    "notes": "Docs monitor watches Anthropic's Data Residency documentation for any new `uk` option in `inference_geo`."
+  },
+  "sources": [
+    {
+      "label": "Anthropic API Data Residency Documentation",
+      "url": "https://docs.anthropic.com/en/api/data-residency",
+      "type": "residency-docs",
+      "monitor": true,
+      "watchKeywords": ["inference_geo", "United Kingdom", "uk", "eu", "London"]
+    }
+  ],
+  "models": [],
+  "lastVerified": "2026-12-02",
+  "verifiedBy": "Live URL check + non-UK model cleanup"
+}

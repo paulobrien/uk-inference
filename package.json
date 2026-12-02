@@ -1,0 +1,19 @@
+{
+  "name": "uk-inference-status",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Status tracker for AI inference providers and models where data and inference processing stay within the UK region.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "validate": "node scripts/validate.mjs",
+    "check-sources": "node scripts/check-sources.mjs",
+    "sync-live": "node scripts/sync-live.mjs",
+    "update": "npm run check-sources && npm run validate && npm run build",
+    "dev": "node scripts/dev.mjs",
+    "manage": "node scripts/manage.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

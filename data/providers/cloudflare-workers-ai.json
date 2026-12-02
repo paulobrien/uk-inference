@@ -1,0 +1,45 @@
+{
+  "id": "cloudflare-workers-ai",
+  "name": "Cloudflare Workers AI",
+  "vendor": "Cloudflare",
+  "category": "edge-cloud",
+  "ukResidencyStatus": "no-uk-inference",
+  "summary": "NO UK INFERENCE GUARANTEE: Although Cloudflare Data Localization Suite (Regional Services) supports UK pinning for standard Workers/TLS, Workers AI is NOT compatible with Regional Services and routes inference across Cloudflare's global GPU network. No models are listed here.",
+  "jurisdiction": "United States (Cloudflare, Inc.)",
+  "regions": [
+    {
+      "code": "global-edge",
+      "location": "Global GPU Network (UK Pinning Unsupported)",
+      "endpoint": "https://api.cloudflare.com/client/v4/accounts/<id>/ai/run/",
+      "status": "unavailable"
+    }
+  ],
+  "residencyGuarantee": {
+    "dataAtRestInUk": false,
+    "inferenceInUk": false,
+    "zeroDataRetention": "default",
+    "notes": "Cloudflare lists Workers AI as incompatible with Regional Services / Data Localization Suite. Prompts may execute on GPU PoPs outside the UK."
+  },
+  "gotchas": [
+    "Enabling Cloudflare Data Localization Suite (UK Regional Services) on your zone does NOT restrict Workers AI GPU inference to the UK.",
+    "Workers AI is compatible with Customer Metadata Boundary (logs/analytics), but NOT Regional Services for actual GPU inference execution."
+  ],
+  "pricingNote": "Standard Workers AI neuron pricing; DLS Enterprise Regional Services does not apply to Workers AI.",
+  "automation": {
+    "fetcher": "docs-monitor",
+    "commandHint": "Monitor Cloudflare Regional Services compatibility docs",
+    "notes": "Docs monitor checks Cloudflare Regional Services documentation in case Workers AI gains Regional Services support."
+  },
+  "sources": [
+    {
+      "label": "Cloudflare Regional Services Documentation",
+      "url": "https://developers.cloudflare.com/data-localization/regional-services/",
+      "type": "residency-docs",
+      "monitor": true,
+      "watchKeywords": ["Workers AI", "United Kingdom", "Regional Services", "compatible"]
+    }
+  ],
+  "models": [],
+  "lastVerified": "2026-12-02",
+  "verifiedBy": "Live URL check + non-UK model cleanup"
+}

@@ -1,0 +1,67 @@
+{
+  "id": "nscale",
+  "name": "Nscale",
+  "vendor": "Nscale (London HQ)",
+  "category": "uk-sovereign",
+  "ukResidencyStatus": "uk-sovereign",
+  "summary": "London-headquartered sovereign AI cloud provider operating UK GPU infrastructure with serverless pay-as-you-go Inference Endpoints for open-weight models. Dedicated GPU clusters are excluded under our PAYG-only policy.",
+  "jurisdiction": "United Kingdom (Headquartered in London, UK)",
+  "regions": [
+    {
+      "code": "uk-loughton",
+      "location": "Loughton / Greater London, UK",
+      "endpoint": "https://inference.api.nscale.com/v1",
+      "status": "active"
+    }
+  ],
+  "residencyGuarantee": {
+    "dataAtRestInUk": true,
+    "inferenceInUk": true,
+    "zeroDataRetention": "configurable",
+    "notes": "Designed for sovereign AI deployments in the UK and Europe. Confirm your serverless PAYG endpoint is pinned to UK regional clusters (Nscale also operates Nordic sites)."
+  },
+  "gotchas": [
+    "Nscale operates data centres in both the UK and Nordics (e.g., Norway); confirm UK cluster pinning on serverless pay-as-you-go endpoints before sending UK-locked data.",
+    "Dedicated UK GPU clusters (custom vLLM hosting) are excluded from this registry under our pay-as-you-go policy."
+  ],
+  "pricingNote": "Serverless pay-per-token pricing on open-weight inference endpoints.",
+  "automation": {
+    "fetcher": "docs-monitor",
+    "commandHint": "Check Nscale serverless inference catalog & confirm UK cluster pinning",
+    "notes": "Docs monitor checks Nscale platform and inference documentation pages."
+  },
+  "sources": [
+    {
+      "label": "Nscale Sovereign AI Infrastructure",
+      "url": "https://www.nscale.com/",
+      "type": "residency-docs",
+      "monitor": true,
+      "watchKeywords": ["UK", "sovereign", "inference", "London"]
+    },
+    {
+      "label": "Nscale Documentation",
+      "url": "https://docs.nscale.com/",
+      "type": "api-docs",
+      "monitor": true,
+      "watchKeywords": ["inference", "models", "UK", "region"]
+    }
+  ],
+  "models": [
+    {
+      "id": "nscale-serverless-llama",
+      "name": "Meta Llama (Serverless PAYG Endpoint)",
+      "family": "Meta",
+      "modalities": ["chat", "code"],
+      "billingModel": "payg",
+      "ukInference": "caveat",
+      "deploymentType": "Serverless PAYG API (confirm UK cluster pinning)",
+      "regions": ["uk-loughton"],
+      "status": "limited",
+      "notes": "Confirm UK cluster pinning on your serverless account so requests do not spill over to Nscale's Nordic clusters.",
+      "source": "manual",
+      "lastVerified": "2026-12-02"
+    }
+  ],
+  "lastVerified": "2026-12-02",
+  "verifiedBy": "Baseline research + PAYG-only audit"
+}

@@ -1,0 +1,60 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "app",
+  "shape": "app screen",
+  "theme": "cobalt",
+  "axes": "light/grotesk-sans/cool",
+  "hero": "none",
+  "nav": "hairline top bar with dotted mark, freshness state, and keycap theme control",
+  "footer": "hairline paper-2 disclaimer footer",
+  "imagery": "none",
+  "photos": [],
+  "entry": "src/index.html",
+  "fingerprint": "app-screen/cobalt/restrained",
+  "sections": [
+   "topbar",
+   "intro-band",
+   "controls-area",
+   "view-providers",
+   "view-models",
+   "view-sources",
+   "footer"
+  ],
+  "signature": "subtle ASCII regional routing field, sunken cut-corner keycap tab tray, and graphite technical endpoint headers for pinned hyperscalers",
+  "waived": [],
+  "prompt": "UK data-resident AI inference provider and model status registry for technical teams",
+  "date": "2026-12-02"
+ },
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "app",
+  "shape": "app screen",
+  "theme": "wayfind",
+  "axes": "light/mono/cool",
+  "hero": "none",
+  "nav": "top ink masthead with utilities and colourway switch",
+  "footer": "bordered paper-2 disclaimer footer",
+  "imagery": "none",
+  "photos": [],
+  "entry": "src/index.html",
+  "fingerprint": "app-screen/wayfind/platform",
+  "sections": [
+   "masthead",
+   "board-band",
+   "toolbar",
+   "view-providers",
+   "view-models",
+   "view-sources",
+   "footer"
+  ],
+  "signature": "ink departure-board summary band with amber figures and square choice-cell filter rail",
+  "waived": [
+   "64"
+  ],
+  "prompt": "UK data-resident AI inference provider and model status registry for technical teams",
+  "date": "2026-12-02"
+ }
+]

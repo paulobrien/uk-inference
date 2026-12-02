@@ -1,0 +1,13 @@
+{
+  "title": "UK Inference Status",
+  "tagline": "Live tracker of pay-as-you-go AI inference providers and models where data and processing stay inside the United Kingdom (excludes provisioned throughput and dedicated clusters).",
+  "repoUrl": "https://github.com/paulobrien/uk-inference",
+  "defaultBranch": "main",
+  "pinnedProviders": [
+    "aws-bedrock",
+    "gcp-vertex-ai",
+    "azure-ai-foundry"
+  ],
+  "staleAfterDays": 45,
+  "disclaimer": "This directory tracks pay-as-you-go (PAYG / On-Demand / Standard Regional) UK-resident inference only and excludes models requiring provisioned throughput (PTUs) or dedicated GPU clusters. Always verify active endpoints, deployment SKUs, and contractual DPAs in your own account before sending regulated UK data."
+}

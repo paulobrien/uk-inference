@@ -1,0 +1,52 @@
+{
+  "id": "databricks-uk",
+  "name": "Databricks Mosaic AI Model Serving (UK)",
+  "vendor": "Databricks",
+  "category": "enterprise-cloud",
+  "ukResidencyStatus": "storage-only-caveat",
+  "summary": "CAVEAT FOR UK PAYG: Databricks supports Foundation Model APIs in Europe (London) workspaces, but pay-per-token endpoints use Databricks Geos (EU cross-geography routing) rather than guaranteed UK-only execution. Strict UK-only execution requires Provisioned Throughput, which is excluded under our pay-as-you-go policy.",
+  "jurisdiction": "United States (Databricks UK Ltd / AWS eu-west-2 & Azure uksouth)",
+  "regions": [
+    {
+      "code": "aws-eu-west-2",
+      "location": "London, UK (Pay-per-token uses EU Geo routing)",
+      "endpoint": "https://<workspace>.cloud.databricks.com/serving-endpoints",
+      "status": "limited"
+    }
+  ],
+  "residencyGuarantee": {
+    "dataAtRestInUk": true,
+    "inferenceInUk": false,
+    "zeroDataRetention": "default",
+    "notes": "Workspace storage stays in the UK region, but pay-per-token Foundation Model APIs route across Databricks EU Geos. Strict single-region UK-only inference requires Provisioned Throughput (excluded from this PAYG-only registry)."
+  },
+  "gotchas": [
+    "Pay-per-token Foundation Model APIs in `eu-west-2` use Databricks Geos (EU-wide geography routing) and do NOT guarantee strict UK-only inference.",
+    "Strict UK-only model serving on Databricks requires Provisioned Throughput endpoints, which are excluded under our pay-as-you-go only scope."
+  ],
+  "pricingNote": "Pay-per-token uses EU Geo routing; strict UK-only requires dedicated Provisioned Throughput compute.",
+  "automation": {
+    "fetcher": "docs-monitor",
+    "commandHint": "Monitor Databricks Foundation Model APIs docs for UK-only pay-per-token Geo",
+    "notes": "Docs monitor watches Databricks Foundation Model APIs supported models and regional docs."
+  },
+  "sources": [
+    {
+      "label": "Databricks Foundation Model APIs Overview",
+      "url": "https://docs.databricks.com/en/machine-learning/foundation-models/index.html",
+      "type": "model-matrix",
+      "monitor": true,
+      "watchKeywords": ["eu-west-2", "London", "Geos", "pay-per-token"]
+    },
+    {
+      "label": "Databricks Supported Foundation Models (AWS)",
+      "url": "https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models",
+      "type": "model-matrix",
+      "monitor": true,
+      "watchKeywords": ["eu-west-2", "London", "Llama", "pay-per-token"]
+    }
+  ],
+  "models": [],
+  "lastVerified": "2026-12-02",
+  "verifiedBy": "Live docs check + PAYG-only audit"
+}

@@ -1,0 +1,53 @@
+{
+  "id": "openai-api",
+  "name": "OpenAI Direct API",
+  "vendor": "OpenAI",
+  "category": "direct-lab",
+  "ukResidencyStatus": "storage-only-caveat",
+  "summary": "CAUTION: OpenAI's UK Data Residency option on the direct API Platform covers DATA STORAGE AT REST only — model inference processing is NOT guaranteed to stay inside the UK. No models are listed here; for UK-only PAYG inference of OpenAI models, use Azure AI Foundry (`uksouth`, `Standard/Regional`).",
+  "jurisdiction": "United States (OpenAI OpCo, LLC)",
+  "regions": [
+    {
+      "code": "uk-storage-only",
+      "location": "United Kingdom (Storage at Rest Only)",
+      "endpoint": "https://api.openai.com/v1",
+      "status": "storage-only"
+    }
+  ],
+  "residencyGuarantee": {
+    "dataAtRestInUk": true,
+    "inferenceInUk": false,
+    "zeroDataRetention": "enterprise-only",
+    "notes": "OpenAI offers project-level UK data residency for eligible enterprise accounts, but documentation distinguishes storage at rest from in-region inference processing. UK residency applies to storage at rest (e.g., Batches/Files), whereas inference may still execute outside the UK."
+  },
+  "gotchas": [
+    "CRITICAL COMPLIANCE TRAP: 'UK Data Residency' on the direct OpenAI API does NOT guarantee UK-only GPU inference processing — only storage at rest.",
+    "Requires sales approval and must be selected when creating a brand-new API project (existing projects cannot be migrated).",
+    "Subject to a pricing uplift (10% on eligible models released from March 2026 onwards). System/billing/telemetry metadata remains global."
+  ],
+  "pricingNote": "Standard API rates plus 10% data residency uplift on eligible models.",
+  "automation": {
+    "fetcher": "docs-monitor",
+    "commandHint": "Monitor OpenAI API Data Residency docs for UK in-region inference support",
+    "notes": "Docs monitor watches OpenAI's official Data Residency documentation in case UK in-region inference processing is added in future."
+  },
+  "sources": [
+    {
+      "label": "OpenAI API Data Residency Documentation",
+      "url": "https://platform.openai.com/docs/guides/your-data#data-residency",
+      "type": "residency-docs",
+      "monitor": true,
+      "watchKeywords": ["United Kingdom", "UK", "inference", "at rest", "processing"]
+    },
+    {
+      "label": "OpenAI Help Center — Data Residency for the API",
+      "url": "https://help.openai.com/en/articles/10503543-data-residency-in-europe",
+      "type": "residency-docs",
+      "monitor": true,
+      "watchKeywords": ["United Kingdom", "UK", "inference", "storage"]
+    }
+  ],
+  "models": [],
+  "lastVerified": "2026-12-02",
+  "verifiedBy": "Live URL check + non-UK model cleanup"
+}

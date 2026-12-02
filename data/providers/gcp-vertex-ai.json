@@ -1,0 +1,167 @@
+{
+  "id": "gcp-vertex-ai",
+  "name": "Google Cloud Vertex AI (Gemini Enterprise)",
+  "vendor": "Google Cloud",
+  "category": "hyperscaler",
+  "ukResidencyStatus": "uk-regional-inference",
+  "summary": "Enterprise AI platform offering pay-as-you-go regional inference and data residency in London (europe-west2) for Gemini 4 Argon, Gemini 3.5 Flash, Gemini 2.5 Flash, Gemini/Text/Multimodal Embeddings, and Chirp 3 voices.",
+  "jurisdiction": "United States (Google Cloud UK Ltd / europe-west2)",
+  "regions": [
+    {
+      "code": "europe-west2",
+      "location": "London, UK",
+      "endpoint": "https://europe-west2-aiplatform.googleapis.com",
+      "status": "active"
+    }
+  ],
+  "residencyGuarantee": {
+    "dataAtRestInUk": true,
+    "inferenceInUk": true,
+    "zeroDataRetention": "default",
+    "notes": "Calling the single-region endpoint `europe-west2-aiplatform.googleapis.com` keeps data at rest and ML inference processing in London, UK. Supports CMEK in London and VPC Service Controls."
+  },
+  "gotchas": [
+    "CRITICAL: Google Cloud's `eu` multi-region endpoint strictly covers EU member states and EXCLUDES the UK (`europe-west2`). You must explicitly target single-region `europe-west2` for UK residency.",
+    "Excluded non-UK Gemini 4 models: `gemini-4-carbon`, `gemini-4-neon`, and `gemini-4-hydrogen` are NOT available on `europe-west2` (only `global`, `us`, and `eu` multi-region).",
+    "Do NOT use the `global` endpoint (`aiplatform.googleapis.com`) — global endpoints do not guarantee regional data residency.",
+    "Google Cloud partner models (e.g., Anthropic Claude on Vertex AI) and Google-hosted open models currently show 0 models supported in single-region `europe-west2` on the official locations matrix."
+  ],
+  "pricingNote": "Pay-as-you-go token/character pricing on `europe-west2` (Provisioned Throughput is optional and excluded from this registry's scope).",
+  "automation": {
+    "fetcher": "gcp-locations-html",
+    "commandHint": "npm run sync-live (parses London europe-west2 column from Google Cloud locations table)",
+    "notes": "Automatically parses `<td aria-label=\"Supported\" class=\"compare-yes\">` cells under the `London (europe-west2)` column of Google's official locations page."
+  },
+  "sources": [
+    {
+      "label": "Google Cloud Model Endpoint Locations (Live Matrix)",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations",
+      "type": "model-matrix",
+      "monitor": true,
+      "watchKeywords": ["europe-west2", "gemini-4-argon", "gemini-3.5-flash", "gemini-2.5-flash"]
+    },
+    {
+      "label": "Anthropic Claude Models on Vertex AI (Regional Support)",
+      "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/partner-models/use-claude",
+      "type": "model-matrix",
+      "monitor": true,
+      "watchKeywords": ["europe-west2", "europe-west1", "global", "Claude"]
+    }
+  ],
+  "models": [
+    {
+      "id": "gemini-4-argon",
+      "name": "Gemini 4 Argon",
+      "family": "Google",
+      "modalities": ["chat", "reasoning", "multimodal", "code"],
+      "billingModel": "payg",
+      "ukInference": "confirmed",
+      "deploymentType": "Pay-as-you-go single-region endpoint (europe-west2)",
+      "regions": ["europe-west2"],
+      "status": "available",
+      "notes": "Verified live in Google Cloud's London (`europe-west2`) endpoint table. Unified 1M context window with configurable thinking levels.",
+      "source": "script",
+      "lastVerified": "2026-12-02"
+    },
+    {
+      "id": "gemini-3.5-flash",
+      "name": "Gemini 3.5 Flash",
+      "family": "Google",
+      "modalities": ["chat", "reasoning", "multimodal", "code"],
+      "billingModel": "payg",
+      "ukInference": "confirmed",
+      "deploymentType": "Pay-as-you-go single-region endpoint (europe-west2)",
+      "regions": ["europe-west2"],
+      "status": "available",
+      "notes": "Verified live in Google Cloud's London (`europe-west2`) endpoint table.",
+      "source": "script",
+      "lastVerified": "2026-12-02"
+    },
+    {
+      "id": "gemini-2.5-flash",
+      "name": "Gemini 2.5 Flash",
+      "family": "Google",
+      "modalities": ["chat", "reasoning", "multimodal", "code"],
+      "billingModel": "payg",
+      "ukInference": "confirmed",
+      "deploymentType": "Pay-as-you-go single-region endpoint (europe-west2)",
+      "regions": ["europe-west2"],
+      "status": "available",
+      "notes": "Verified live in Google Cloud's London (`europe-west2`) endpoint table.",
+      "source": "script",
+      "lastVerified": "2026-12-02"
+    },
+    {
+      "id": "gemini-embedding-001",
+      "name": "Gemini Embedding",
+      "family": "Google",
+      "modalities": ["embedding"],
+      "billingModel": "payg",
+      "ukInference": "confirmed",
+      "deploymentType": "Pay-as-you-go single-region endpoint (europe-west2)",
+      "regions": ["europe-west2"],
+      "status": "available",
+      "notes": "Verified live in Google Cloud's London (`europe-west2`) endpoint table.",
+      "source": "script",
+      "lastVerified": "2026-12-02"
+    },
+    {
+      "id": "text-embedding",
+      "name": "Embeddings for Text",
+      "family": "Google",
+      "modalities": ["embedding"],
+      "billingModel": "payg",
+      "ukInference": "confirmed",
+      "deploymentType": "Pay-as-you-go single-region endpoint (europe-west2)",
+      "regions": ["europe-west2"],
+      "status": "available",
+      "notes": "Verified live in Google Cloud's London (`europe-west2`) endpoint table.",
+      "source": "script",
+      "lastVerified": "2026-12-02"
+    },
+    {
+      "id": "multimodal-embedding",
+      "name": "Embeddings for Multimodal",
+      "family": "Google",
+      "modalities": ["embedding", "multimodal"],
+      "billingModel": "payg",
+      "ukInference": "confirmed",
+      "deploymentType": "Pay-as-you-go single-region endpoint (europe-west2)",
+      "regions": ["europe-west2"],
+      "status": "available",
+      "notes": "Verified live in Google Cloud's London (`europe-west2`) endpoint table.",
+      "source": "script",
+      "lastVerified": "2026-12-02"
+    },
+    {
+      "id": "chirp-3-hd-voices",
+      "name": "Chirp 3: HD Voices",
+      "family": "Google",
+      "modalities": ["audio"],
+      "billingModel": "payg",
+      "ukInference": "confirmed",
+      "deploymentType": "Pay-as-you-go single-region endpoint (europe-west2)",
+      "regions": ["europe-west2"],
+      "status": "available",
+      "notes": "Speech synthesis verified live in Google Cloud's London (`europe-west2`) endpoint table.",
+      "source": "script",
+      "lastVerified": "2026-12-02"
+    },
+    {
+      "id": "chirp-3-instant-custom-voice",
+      "name": "Chirp 3: Instant Custom Voice",
+      "family": "Google",
+      "modalities": ["audio"],
+      "billingModel": "payg",
+      "ukInference": "confirmed",
+      "deploymentType": "Pay-as-you-go single-region endpoint (europe-west2)",
+      "regions": ["europe-west2"],
+      "status": "available",
+      "notes": "Custom voice synthesis verified live in Google Cloud's London (`europe-west2`) endpoint table.",
+      "source": "script",
+      "lastVerified": "2026-12-02"
+    }
+  ],
+  "lastVerified": "2026-12-02",
+  "verifiedBy": "Live HTML table parse of Google Cloud locations page"
+}

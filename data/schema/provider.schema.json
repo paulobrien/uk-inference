@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UK Inference Provider Definition",
+  "description": "Schema for a single provider file in data/providers/<id>.json",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "category",
+    "ukResidencyStatus",
+    "summary",
+    "jurisdiction",
+    "regions",
+    "residencyGuarantee",
+    "gotchas",
+    "sources",
+    "models",
+    "lastVerified"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "vendor": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "uk-sovereign",
+        "hyperscaler",
+        "enterprise-cloud",
+        "direct-lab",
+        "edge-cloud"
+      ]
+    },
+    "ukResidencyStatus": {
+      "type": "string",
+      "enum": [
+        "uk-sovereign",
+        "uk-regional-inference",
+        "storage-only-caveat",
+        "no-uk-inference"
+      ]
+    },
+    "summary": {
+      "type": "string"
+    },
+    "jurisdiction": {
+      "type": "string",
+      "description": "Corporate/legal jurisdiction of the parent provider (e.g. UK, US, EU)"
+    },
+    "regions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "location", "status"],
+        "properties": {
+          "code": { "type": "string" },
+          "location": { "type": "string" },
+          "endpoint": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": ["active", "limited", "storage-only", "unavailable"]
+          }
+        }
+      }
+    },
+    "residencyGuarantee": {
+      "type": "object",
+      "required": ["dataAtRestInUk", "inferenceInUk", "zeroDataRetention", "notes"],
+      "properties": {
+        "dataAtRestInUk": { "type": "boolean" },
+        "inferenceInUk": { "type": "boolean" },
+        "zeroDataRetention": {
+          "type": "string",
+          "enum": ["default", "configurable", "enterprise-only", "not-guaranteed", "unknown"]
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "gotchas": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "pricingNote": {
+      "type": "string"
+    },
+    "automation": {
+      "type": "object",
+      "properties": {
+        "fetcher": {
+          "type": "string",
+          "enum": [
+            "docs-monitor",
+            "gcp-locations-html",
+            "azure-foundry-html",
+            "aws-bedrock-cli",
+            "azure-foundry-cli",
+            "ibm-watsonx-api",
+            "manual-only"
+          ]
+        },
+        "commandHint": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["label", "url", "type"],
+        "properties": {
+          "label": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "type": {
+            "type": "string",
+            "enum": ["model-matrix", "residency-docs", "api-docs", "status-page", "pricing"]
+          },
+          "monitor": { "type": "boolean" },
+          "watchKeywords": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "family",
+          "modalities",
+          "billingModel",
+          "ukInference",
+          "deploymentType",
+          "status",
+          "source",
+          "lastVerified"
+        ],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "family": { "type": "string" },
+          "modalities": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": ["chat", "reasoning", "multimodal", "embedding", "image", "audio", "code"]
+            }
+          },
+          "billingModel": {
+            "type": "string",
+            "enum": ["payg"]
+          },
+          "ukInference": {
+            "type": "string",
+            "enum": ["confirmed", "caveat"]
+          },
+          "deploymentType": { "type": "string" },
+          "regions": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "status": {
+            "type": "string",
+            "enum": ["available", "preview", "limited", "global-only", "deprecated"]
+          },
+          "notes": { "type": "string" },
+          "source": {
+            "type": "string",
+            "enum": ["manual", "script"]
+          },
+          "lastVerified": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        }
+      }
+    },
+    "lastVerified": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "verifiedBy": {
+      "type": "string"
+    }
+  }
+}

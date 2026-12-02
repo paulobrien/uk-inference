@@ -1,0 +1,61 @@
+name: Weekly UK Provider Source Check
+
+on:
+  schedule:
+    # Runs every Monday at 08:00 UTC
+    - cron: "0 8 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  check-sources:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run automated documentation & API source checks
+        run: npm run check-sources
+
+      - name: Run live public API sync (dry-run report)
+        run: npm run sync-live
+
+      - name: Commit updated source snapshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/snapshots/
+          if git diff --cached --quiet; then
+            echo "No snapshot changes to commit."
+          else
+            git commit -m "chore(data): update provider source check snapshots"
+            git push
+          fi
+
+      - name: Open review issue when upstream docs change
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("fs");
+            const status = JSON.parse(fs.readFileSync("data/snapshots/sources-status.json", "utf8"));
+            const changedCount = status.summary?.changedCount || 0;
+            if (changedCount === 0) {
+              console.log("No upstream source changes detected; skipping issue creation.");
+              return;
+            }
+            const report = fs.readFileSync("data/snapshots/change-report.md", "utf8");
+            const date = new Date().toISOString().slice(0, 10);
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `[Source Update] ${changedCount} UK inference provider doc(s) changed (${date})`,
+              body: `${report}\n\n---\nReview the changed docs, update the corresponding \`data/providers/*.json\` file(s), and push to \`main\` to redeploy GitHub Pages.`
+            });
