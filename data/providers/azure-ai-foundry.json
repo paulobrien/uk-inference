@@ -93,7 +93,7 @@
       "status": "available",
       "notes": "Parsed live from Microsoft Learn's Standard/Regional table (uksouth). Select Standard, not Global Standard.",
       "source": "script",
-      "lastVerified": "2026-12-02"
+      "lastVerified": "2026-12-08"
     },
     {
       "id": "gpt-4o",
@@ -113,7 +113,7 @@
       "status": "available",
       "notes": "Parsed live from Microsoft Learn's Standard/Regional table (uksouth). Select Standard, not Global Standard.",
       "source": "script",
-      "lastVerified": "2026-12-02"
+      "lastVerified": "2026-12-08"
     },
     {
       "id": "text-embedding-3-large",
@@ -131,7 +131,7 @@
       "status": "available",
       "notes": "Parsed live from Microsoft Learn's Standard/Regional table (uksouth). Select Standard, not Global Standard.",
       "source": "script",
-      "lastVerified": "2026-12-02"
+      "lastVerified": "2026-12-08"
     },
     {
       "id": "text-embedding-ada-002",
@@ -149,9 +149,9 @@
       "status": "available",
       "notes": "Parsed live from Microsoft Learn's Standard/Regional table (uksouth). Select Standard, not Global Standard.",
       "source": "script",
-      "lastVerified": "2026-12-02"
+      "lastVerified": "2026-12-08"
     }
   ],
-  "lastVerified": "2026-12-02",
+  "lastVerified": "2026-12-08",
   "verifiedBy": "Live HTML table parse of Microsoft Learn Standard/Regional matrix"
 }

@@ -1,4 +1,4 @@
-name: Weekly UK Provider Source Check
+name: Weekly UK Provider Source Check & Auto-PR
 
 on:
   schedule:
@@ -8,54 +8,153 @@ on:
 
 permissions:
   contents: write
-  issues: write
+  pull-requests: write
 
 jobs:
-  check-sources:
+  check-and-sync:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "22"
 
-      - name: Run automated documentation & API source checks
+      - name: Check official documentation & API URLs
         run: npm run check-sources
 
-      - name: Run live public API sync (dry-run report)
-        run: npm run sync-live
+      - name: Run live UK PAYG catalog parsers and apply real model diffs
+        run: npm run sync-live -- --apply
 
-      - name: Commit updated source snapshots
+      - name: Validate updated provider data and test build
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/snapshots/
-          if git diff --cached --quiet; then
-            echo "No snapshot changes to commit."
-          else
-            git commit -m "chore(data): update provider source check snapshots"
-            git push
-          fi
+          npm run validate
+          npm run build
 
-      - name: Open review issue when upstream docs change
+      - name: Determine whether to open a PR or silently refresh snapshots
+        id: evaluate
         uses: actions/github-script@v7
         with:
           script: |
             const fs = require("fs");
-            const status = JSON.parse(fs.readFileSync("data/snapshots/sources-status.json", "utf8"));
-            const changedCount = status.summary?.changedCount || 0;
-            if (changedCount === 0) {
-              console.log("No upstream source changes detected; skipping issue creation.");
-              return;
+            const { execSync } = require("child_process");
+
+            const providerDiff = execSync("git status --porcelain data/providers/", { encoding: "utf8" }).trim();
+            const snapshotDiff = execSync("git status --porcelain data/snapshots/", { encoding: "utf8" }).trim();
+
+            const liveReport = JSON.parse(fs.readFileSync("data/snapshots/live-sync-report.json", "utf8"));
+            const sourceStatus = JSON.parse(fs.readFileSync("data/snapshots/sources-status.json", "utf8"));
+
+            // Find manual-only providers (not auto-parsed by sync-live) whose docs changed hash
+            const autoParsedIds = new Set(["gcp-vertex-ai", "azure-ai-foundry", "ibm-watsonx"]);
+            const manualChanged = Object.values(sourceStatus.results || {}).filter(
+              (r) => r.changed && !autoParsedIds.has(r.providerId)
+            );
+
+            const hasProviderChanges = providerDiff.length > 0;
+            const hasManualDocChanges = manualChanged.length > 0;
+            const shouldOpenPr = hasProviderChanges || hasManualDocChanges;
+
+            // Build concise PR body summarizing exact model diffs + any manual review items
+            const lines = [
+              `## Weekly UK Inference Data Sync (${new Date().toISOString().slice(0, 10)})`,
+              ``
+            ];
+
+            if (hasProviderChanges) {
+              lines.push(`### Auto-parsed UK PAYG Model Changes`, ``);
+              for (const [id, info] of Object.entries(liveReport.providers || {})) {
+                const m = info.merged;
+                if (!m || !m.changed) continue;
+                lines.push(`- **\`${id}\`** (${m.scriptCount} models total):`);
+                if (m.added?.length) lines.push(`  - Added: ${m.added.map((x) => `\`${x}\``).join(", ")}`);
+                if (m.removed?.length) lines.push(`  - Removed: ${m.removed.map((x) => `\`${x}\``).join(", ")}`);
+              }
+              lines.push(``);
+            } else {
+              lines.push(`### Auto-parsed UK PAYG Models`, ``, `No UK PAYG model additions or removals detected on Google Cloud, Azure Foundry, or IBM watsonx.`, ``);
             }
-            const report = fs.readFileSync("data/snapshots/change-report.md", "utf8");
+
+            if (hasManualDocChanges) {
+              lines.push(`### Manual-Review Providers Whose Docs Changed`, ``);
+              for (const item of manualChanged) {
+                lines.push(`- [ ] **${item.providerName}** — [${item.label}](${item.url}) (edit \`data/providers/${item.providerId}.json\`)`);
+              }
+              lines.push(``);
+            }
+
+            lines.push(
+              `---`,
+              `\`npm run validate\` and \`npm run build\` passed in CI. Merging this PR will automatically redeploy GitHub Pages.`
+            );
+
+            fs.writeFileSync("/tmp/pr-body.md", lines.join("\n"), "utf8");
+            core.setOutput("open_pr", shouldOpenPr ? "true" : "false");
+            core.setOutput("has_snapshots", snapshotDiff.length > 0 ? "true" : "false");
+            core.setOutput("has_provider_changes", hasProviderChanges ? "true" : "false");
+
+      - name: Silently commit baseline snapshots when no UK models or manual docs changed
+        if: steps.evaluate.outputs.open_pr == 'false' && steps.evaluate.outputs.has_snapshots == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/snapshots/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(data): refresh weekly source check snapshots"
+            git push origin main
+          fi
+
+      - name: Push update branch and open/update Pull Request
+        if: steps.evaluate.outputs.open_pr == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B chore/weekly-uk-sync
+          git add data/providers/ data/snapshots/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(data): weekly UK inference provider sync"
+            git push --force origin chore/weekly-uk-sync
+          fi
+
+      - name: Create or update Pull Request
+        if: steps.evaluate.outputs.open_pr == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("fs");
+            const body = fs.readFileSync("/tmp/pr-body.md", "utf8");
             const date = new Date().toISOString().slice(0, 10);
-            await github.rest.issues.create({
+            const title = `chore(data): weekly UK inference update (${date})`;
+
+            const { data: existing } = await github.rest.pulls.list({
               owner: context.repo.owner,
               repo: context.repo.repo,
-              title: `[Source Update] ${changedCount} UK inference provider doc(s) changed (${date})`,
-              body: `${report}\n\n---\nReview the changed docs, update the corresponding \`data/providers/*.json\` file(s), and push to \`main\` to redeploy GitHub Pages.`
+              state: "open",
+              head: `${context.repo.owner}:chore/weekly-uk-sync`,
+              base: "main"
             });
+
+            if (existing.length > 0) {
+              await github.rest.pulls.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                pull_number: existing[0].number,
+                title,
+                body
+              });
+              console.log(`Updated existing PR #${existing[0].number}`);
+            } else {
+              const { data: pr } = await github.rest.pulls.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                head: "chore/weekly-uk-sync",
+                base: "main",
+                body
+              });
+              console.log(`Created PR #${pr.number}`);
+            }

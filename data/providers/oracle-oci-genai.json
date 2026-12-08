@@ -36,14 +36,24 @@
       "url": "https://docs.oracle.com/en-us/iaas/Content/generative-ai/pretrained-models.htm",
       "type": "model-matrix",
       "monitor": true,
-      "watchKeywords": ["uk-london-1", "London", "Cohere", "Llama", "Command"]
+      "watchKeywords": [
+        "uk-london-1",
+        "London",
+        "Cohere",
+        "Llama",
+        "Command"
+      ]
     },
     {
       "label": "OCI Generative AI Overview",
       "url": "https://docs.oracle.com/en-us/iaas/Content/generative-ai/overview.htm",
       "type": "residency-docs",
       "monitor": true,
-      "watchKeywords": ["uk-london-1", "London", "data residency"]
+      "watchKeywords": [
+        "uk-london-1",
+        "London",
+        "data residency"
+      ]
     }
   ],
   "models": [
@@ -51,11 +61,17 @@
       "id": "cohere.command-a",
       "name": "Cohere Command A / Command R+",
       "family": "Cohere",
-      "modalities": ["chat", "reasoning", "multimodal"],
+      "modalities": [
+        "chat",
+        "reasoning",
+        "multimodal"
+      ],
       "billingModel": "payg",
       "ukInference": "confirmed",
       "deploymentType": "On-Demand PAYG (uk-london-1)",
-      "regions": ["uk-london-1"],
+      "regions": [
+        "uk-london-1"
+      ],
       "status": "available",
       "notes": "On-Demand pay-as-you-go inference hosted locally in London (`uk-london-1`).",
       "source": "manual",
@@ -65,11 +81,15 @@
       "id": "cohere.embed-multilingual",
       "name": "Cohere Embed v3 (English & Multilingual)",
       "family": "Cohere",
-      "modalities": ["embedding"],
+      "modalities": [
+        "embedding"
+      ],
       "billingModel": "payg",
       "ukInference": "confirmed",
       "deploymentType": "On-Demand PAYG (uk-london-1)",
-      "regions": ["uk-london-1"],
+      "regions": [
+        "uk-london-1"
+      ],
       "status": "available",
       "notes": "On-Demand pay-as-you-go embeddings in `uk-london-1`.",
       "source": "manual",
@@ -79,17 +99,23 @@
       "id": "meta.llama-4-maverick",
       "name": "Meta Llama 3.3 / Llama 4 (On-Demand)",
       "family": "Meta",
-      "modalities": ["chat", "multimodal", "code"],
+      "modalities": [
+        "chat",
+        "multimodal",
+        "code"
+      ],
       "billingModel": "payg",
       "ukInference": "confirmed",
       "deploymentType": "On-Demand PAYG (uk-london-1)",
-      "regions": ["uk-london-1"],
+      "regions": [
+        "uk-london-1"
+      ],
       "status": "available",
       "notes": "Check `ListModels` in `uk-london-1` for exact active On-Demand Llama snapshot IDs.",
       "source": "manual",
       "lastVerified": "2026-12-02"
     }
   ],
-  "lastVerified": "2026-12-02",
+  "lastVerified": "2026-12-08",
   "verifiedBy": "Baseline research + PAYG-only audit"
 }

@@ -36,17 +36,27 @@
       "url": "https://docs.databricks.com/en/machine-learning/foundation-models/index.html",
       "type": "model-matrix",
       "monitor": true,
-      "watchKeywords": ["eu-west-2", "London", "Geos", "pay-per-token"]
+      "watchKeywords": [
+        "eu-west-2",
+        "London",
+        "Geos",
+        "pay-per-token"
+      ]
     },
     {
       "label": "Databricks Supported Foundation Models (AWS)",
       "url": "https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models",
       "type": "model-matrix",
       "monitor": true,
-      "watchKeywords": ["eu-west-2", "London", "Llama", "pay-per-token"]
+      "watchKeywords": [
+        "eu-west-2",
+        "London",
+        "Llama",
+        "pay-per-token"
+      ]
     }
   ],
   "models": [],
-  "lastVerified": "2026-12-02",
+  "lastVerified": "2026-12-08",
   "verifiedBy": "Live docs check + PAYG-only audit"
 }

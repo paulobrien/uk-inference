@@ -10,6 +10,7 @@ const SNAPSHOTS_DIR = path.join(ROOT, "data", "snapshots");
 const LIVE_REPORT_PATH = path.join(SNAPSHOTS_DIR, "live-sync-report.json");
 
 const APPLY = process.argv.includes("--apply");
+const FORCE_VERIFY = process.argv.includes("--force-verify");
 const TODAY = new Date().toISOString().slice(0, 10);
 const HEADERS = {
   "User-Agent": "UK-Inference-Status-Sync/1.0 (+https://github.com/topics/uk-ai)",
@@ -65,21 +66,49 @@ function inferModalities(text) {
   return [...mods];
 }
 
+function normalizeModelForDiff(m) {
+  const { lastVerified, ...rest } = m;
+  return JSON.stringify(rest);
+}
+
 /**
  * Safely merges script-discovered PAYG UK models into a provider JSON file
  * without EVER overwriting entries marked `source: "manual"`.
+ * Only writes changes when models actually change (added/removed/updated)
+ * unless `--force-verify` is passed, preventing noisy timestamp-only PRs.
  */
 function mergeScriptModels(providerId, discoveredModels) {
   const filePath = path.join(PROVIDERS_DIR, `${providerId}.json`);
   const provider = JSON.parse(fs.readFileSync(filePath, "utf8"));
   const manualModels = provider.models.filter((m) => m.source === "manual");
+  const prevScriptModels = provider.models.filter((m) => m.source === "script");
   const manualIds = new Set(manualModels.map((m) => m.id));
 
-  const newScriptModels = discoveredModels.filter((m) => !manualIds.has(m.id));
-  provider.models = [...manualModels, ...newScriptModels];
-  provider.lastVerified = TODAY;
-  fs.writeFileSync(filePath, JSON.stringify(provider, null, 2) + "\n", "utf8");
-  return { manualKept: manualModels.length, scriptSynced: newScriptModels.length };
+  const nextScriptModels = discoveredModels.filter((m) => !manualIds.has(m.id));
+  const prevIds = new Set(prevScriptModels.map((m) => m.id));
+  const nextIds = new Set(nextScriptModels.map((m) => m.id));
+
+  const added = [...nextIds].filter((id) => !prevIds.has(id));
+  const removed = [...prevIds].filter((id) => !nextIds.has(id));
+
+  const prevSig = prevScriptModels.map(normalizeModelForDiff).sort().join("\n");
+  const nextSig = nextScriptModels.map(normalizeModelForDiff).sort().join("\n");
+  const changed = prevSig !== nextSig;
+
+  if (APPLY && (changed || FORCE_VERIFY)) {
+    provider.models = [...manualModels, ...nextScriptModels];
+    provider.lastVerified = TODAY;
+    fs.writeFileSync(filePath, JSON.stringify(provider, null, 2) + "\n", "utf8");
+  }
+
+  return {
+    changed,
+    applied: APPLY && (changed || FORCE_VERIFY),
+    manualKept: manualModels.length,
+    scriptCount: nextScriptModels.length,
+    added,
+    removed
+  };
 }
 
 /**
@@ -135,10 +164,7 @@ async function syncGoogleVertex() {
       }
     }
 
-    let merged = null;
-    if (APPLY && discovered.length > 0) {
-      merged = mergeScriptModels("gcp-vertex-ai", discovered);
-    }
+    const merged = discovered.length > 0 ? mergeScriptModels("gcp-vertex-ai", discovered) : null;
     return { status: "ok", method: "html-table-parse", count: discovered.length, merged, models: discovered.map((x) => x.id) };
   } catch (err) {
     return { status: "error", message: err.message };
@@ -208,10 +234,7 @@ async function syncAzureFoundry() {
       }
     }
 
-    let merged = null;
-    if (APPLY && discovered.length > 0) {
-      merged = mergeScriptModels("azure-ai-foundry", discovered);
-    }
+    const merged = discovered.length > 0 ? mergeScriptModels("azure-ai-foundry", discovered) : null;
     return { status: "ok", method: "html-table-parse", count: discovered.length, merged, models: discovered.map((x) => x.id) };
   } catch (err) {
     return { status: "error", message: err.message };
@@ -251,10 +274,7 @@ async function syncIbmWatsonx() {
         };
       });
 
-    let merged = null;
-    if (APPLY && activeModels.length > 0) {
-      merged = mergeScriptModels("ibm-watsonx", activeModels);
-    }
+    const merged = activeModels.length > 0 ? mergeScriptModels("ibm-watsonx", activeModels) : null;
     return { status: "ok", method: "live-json-api", count: activeModels.length, merged, models: activeModels.map((m) => m.id) };
   } catch (err) {
     return { status: "error", message: err.message };
@@ -299,10 +319,7 @@ async function syncAwsBedrock() {
         lastVerified: TODAY
       }));
 
-    let merged = null;
-    if (APPLY && activeModels.length > 0) {
-      merged = mergeScriptModels("aws-bedrock", activeModels);
-    }
+    const merged = activeModels.length > 0 ? mergeScriptModels("aws-bedrock", activeModels) : null;
     return { status: "ok", method: "aws-cli", count: activeModels.length, merged, models: activeModels.slice(0, 15).map((m) => m.id) };
   } catch {
     // Public AWS Pricing API fallback (read-only signal; warns to verify single-region vs eu.* profile via AWS CLI)

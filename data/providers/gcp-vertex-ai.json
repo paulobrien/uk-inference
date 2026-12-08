@@ -78,7 +78,7 @@
       "status": "available",
       "notes": "Parsed live from Google Cloud's London (`europe-west2`) endpoint locations table.",
       "source": "script",
-      "lastVerified": "2026-12-02"
+      "lastVerified": "2026-12-08"
     },
     {
       "id": "gemini-3.5-flash",
@@ -99,7 +99,7 @@
       "status": "available",
       "notes": "Parsed live from Google Cloud's London (`europe-west2`) endpoint locations table.",
       "source": "script",
-      "lastVerified": "2026-12-02"
+      "lastVerified": "2026-12-08"
     },
     {
       "id": "gemini-2.5-flash",
@@ -120,7 +120,7 @@
       "status": "available",
       "notes": "Parsed live from Google Cloud's London (`europe-west2`) endpoint locations table.",
       "source": "script",
-      "lastVerified": "2026-12-02"
+      "lastVerified": "2026-12-08"
     },
     {
       "id": "gemini-embedding-001",
@@ -140,11 +140,47 @@
       "status": "available",
       "notes": "Parsed live from Google Cloud's London (`europe-west2`) endpoint locations table.",
       "source": "script",
-      "lastVerified": "2026-12-02"
+      "lastVerified": "2026-12-08"
     },
     {
-      "id": "embeddings-for-text",
-      "name": "Embeddings for Text",
+      "id": "text-embedding-005",
+      "name": "Embeddings for Text (005)",
+      "family": "OpenAI",
+      "modalities": [
+        "embedding"
+      ],
+      "billingModel": "payg",
+      "ukInference": "confirmed",
+      "deploymentType": "Pay-as-you-go single-region endpoint (europe-west2)",
+      "regions": [
+        "europe-west2"
+      ],
+      "status": "available",
+      "notes": "Parsed live from Google Cloud's London (`europe-west2`) endpoint locations table.",
+      "source": "script",
+      "lastVerified": "2026-12-08"
+    },
+    {
+      "id": "text-embedding-004",
+      "name": "Embeddings for Text (004)",
+      "family": "OpenAI",
+      "modalities": [
+        "embedding"
+      ],
+      "billingModel": "payg",
+      "ukInference": "confirmed",
+      "deploymentType": "Pay-as-you-go single-region endpoint (europe-west2)",
+      "regions": [
+        "europe-west2"
+      ],
+      "status": "available",
+      "notes": "Parsed live from Google Cloud's London (`europe-west2`) endpoint locations table.",
+      "source": "script",
+      "lastVerified": "2026-12-08"
+    },
+    {
+      "id": "text-multilingual-embedding-002",
+      "name": "Embeddings for Text (Multilingual)",
       "family": "Google",
       "modalities": [
         "embedding"
@@ -158,7 +194,7 @@
       "status": "available",
       "notes": "Parsed live from Google Cloud's London (`europe-west2`) endpoint locations table.",
       "source": "script",
-      "lastVerified": "2026-12-02"
+      "lastVerified": "2026-12-08"
     },
     {
       "id": "embeddings-for-multimodal",
@@ -177,7 +213,7 @@
       "status": "available",
       "notes": "Parsed live from Google Cloud's London (`europe-west2`) endpoint locations table.",
       "source": "script",
-      "lastVerified": "2026-12-02"
+      "lastVerified": "2026-12-08"
     },
     {
       "id": "chirp-3-hd-voices",
@@ -195,7 +231,7 @@
       "status": "available",
       "notes": "Parsed live from Google Cloud's London (`europe-west2`) endpoint locations table.",
       "source": "script",
-      "lastVerified": "2026-12-02"
+      "lastVerified": "2026-12-08"
     },
     {
       "id": "chirp-3-instant-custom-voice",
@@ -213,9 +249,9 @@
       "status": "available",
       "notes": "Parsed live from Google Cloud's London (`europe-west2`) endpoint locations table.",
       "source": "script",
-      "lastVerified": "2026-12-02"
+      "lastVerified": "2026-12-08"
     }
   ],
-  "lastVerified": "2026-12-02",
+  "lastVerified": "2026-12-08",
   "verifiedBy": "Live HTML table parse of Google Cloud locations page"
 }

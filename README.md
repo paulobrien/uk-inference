@@ -75,4 +75,4 @@ Any model with `"source": "manual"` is protected from automated overwrite by `sy
 2. *(Optional)* Set `"repoUrl": "https://github.com/<your-user>/<your-repo>"` in `data/site-config.json` to enable direct **"Edit JSON ↗"** links on every provider card.
 3. In your GitHub repository, go to **Settings -> Pages** and set **Source** to **GitHub Actions**.
 4. Push to `main` (or manually trigger **Deploy UK Inference Status to GitHub Pages** in the Actions tab).
-5. The **Weekly UK Provider Source Check** workflow runs every Monday at 08:00 UTC and automatically opens a GitHub Issue whenever an official provider documentation page changes.
+5. The **Weekly UK Provider Source Check & Auto-PR** workflow runs every Monday at 08:00 UTC. It parses live UK PAYG model tables, validates and builds the site, and automatically opens (or updates) a Pull Request whenever UK PAYG models or manual-review docs change. Enable **Settings -> Actions -> General -> Workflow permissions -> Allow GitHub Actions to create and approve pull requests** in your repo so the bot can open PRs.

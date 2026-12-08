@@ -37,17 +37,28 @@
       "url": "https://platform.openai.com/docs/guides/your-data#data-residency",
       "type": "residency-docs",
       "monitor": true,
-      "watchKeywords": ["United Kingdom", "UK", "inference", "at rest", "processing"]
+      "watchKeywords": [
+        "United Kingdom",
+        "UK",
+        "inference",
+        "at rest",
+        "processing"
+      ]
     },
     {
       "label": "OpenAI Help Center — Data Residency for the API",
       "url": "https://help.openai.com/en/articles/10503543-data-residency-in-europe",
       "type": "residency-docs",
       "monitor": true,
-      "watchKeywords": ["United Kingdom", "UK", "inference", "storage"]
+      "watchKeywords": [
+        "United Kingdom",
+        "UK",
+        "inference",
+        "storage"
+      ]
     }
   ],
   "models": [],
-  "lastVerified": "2026-12-02",
+  "lastVerified": "2026-12-08",
   "verifiedBy": "Live URL check + non-UK model cleanup"
 }

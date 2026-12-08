@@ -1,13 +1,20 @@
 {
-  "runAt": "2026-12-07T08:12:07.455Z",
-  "apply": false,
+  "runAt": "2026-12-08T13:51:09.979Z",
+  "apply": true,
   "policy": "UK-resident pay-as-you-go (PAYG / On-Demand / Standard Regional) only; excludes provisioned throughput and dedicated clusters.",
   "providers": {
     "gcp-vertex-ai": {
       "status": "ok",
       "method": "html-table-parse",
       "count": 10,
-      "merged": null,
+      "merged": {
+        "changed": false,
+        "applied": false,
+        "manualKept": 0,
+        "scriptCount": 10,
+        "added": [],
+        "removed": []
+      },
       "models": [
         "gemini-4-argon",
         "gemini-3.5-flash",
@@ -25,7 +32,14 @@
       "status": "ok",
       "method": "html-table-parse",
       "count": 4,
-      "merged": null,
+      "merged": {
+        "changed": false,
+        "applied": false,
+        "manualKept": 0,
+        "scriptCount": 4,
+        "added": [],
+        "removed": []
+      },
       "models": [
         "gpt-4.1-mini",
         "gpt-4o",
@@ -37,7 +51,14 @@
       "status": "ok",
       "method": "live-json-api",
       "count": 5,
-      "merged": null,
+      "merged": {
+        "changed": false,
+        "applied": false,
+        "manualKept": 0,
+        "scriptCount": 5,
+        "added": [],
+        "removed": []
+      },
       "models": [
         "ibm/granite-embedding-278m-multilingual",
         "intfloat/multilingual-e5-large",

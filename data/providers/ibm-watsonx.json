@@ -70,7 +70,7 @@
       "status": "available",
       "notes": "Verified live from `eu-gb.ml.cloud.ibm.com/ml/v1/foundation_model_specs`.",
       "source": "script",
-      "lastVerified": "2026-12-02"
+      "lastVerified": "2026-12-08"
     },
     {
       "id": "intfloat/multilingual-e5-large",
@@ -88,7 +88,7 @@
       "status": "available",
       "notes": "Verified live from `eu-gb.ml.cloud.ibm.com/ml/v1/foundation_model_specs`.",
       "source": "script",
-      "lastVerified": "2026-12-02"
+      "lastVerified": "2026-12-08"
     },
     {
       "id": "meta-llama/llama-3-3-70b-instruct",
@@ -107,7 +107,7 @@
       "status": "available",
       "notes": "Verified live from `eu-gb.ml.cloud.ibm.com/ml/v1/foundation_model_specs`.",
       "source": "script",
-      "lastVerified": "2026-12-02"
+      "lastVerified": "2026-12-08"
     },
     {
       "id": "meta-llama/llama-4-maverick-17b-128e-instruct-fp8",
@@ -126,7 +126,7 @@
       "status": "available",
       "notes": "Verified live from `eu-gb.ml.cloud.ibm.com/ml/v1/foundation_model_specs`.",
       "source": "script",
-      "lastVerified": "2026-12-02"
+      "lastVerified": "2026-12-08"
     },
     {
       "id": "mistralai/mistral-small-3-1-24b-instruct-2503",
@@ -145,9 +145,9 @@
       "status": "available",
       "notes": "Verified live from `eu-gb.ml.cloud.ibm.com/ml/v1/foundation_model_specs`.",
       "source": "script",
-      "lastVerified": "2026-12-02"
+      "lastVerified": "2026-12-08"
     }
   ],
-  "lastVerified": "2026-12-02",
+  "lastVerified": "2026-12-08",
   "verifiedBy": "Live JSON query of IBM watsonx eu-gb foundation_model_specs API"
 }
