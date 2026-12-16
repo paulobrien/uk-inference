@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-08T13:51:09.979Z",
+  "runAt": "2026-12-14T08:13:09.606Z",
   "apply": true,
   "policy": "UK-resident pay-as-you-go (PAYG / On-Demand / Standard Regional) only; excludes provisioned throughput and dedicated clusters.",
   "providers": {
