@@ -61,7 +61,7 @@
   "models": [
     {
       "id": "gemini-4-argon",
-      "name": "Gemini 4 Argon",
+      "name": "Gemini Argon",
       "family": "Google",
       "modalities": [
         "multimodal",
@@ -78,7 +78,7 @@
       "status": "available",
       "notes": "Parsed live from Google Cloud's London (`europe-west2`) endpoint locations table.",
       "source": "script",
-      "lastVerified": "2026-12-08"
+      "lastVerified": "2026-12-21"
     },
     {
       "id": "gemini-3.5-flash",
@@ -99,7 +99,7 @@
       "status": "available",
       "notes": "Parsed live from Google Cloud's London (`europe-west2`) endpoint locations table.",
       "source": "script",
-      "lastVerified": "2026-12-08"
+      "lastVerified": "2026-12-21"
     },
     {
       "id": "gemini-2.5-flash",
@@ -120,7 +120,7 @@
       "status": "available",
       "notes": "Parsed live from Google Cloud's London (`europe-west2`) endpoint locations table.",
       "source": "script",
-      "lastVerified": "2026-12-08"
+      "lastVerified": "2026-12-21"
     },
     {
       "id": "gemini-embedding-001",
@@ -140,7 +140,7 @@
       "status": "available",
       "notes": "Parsed live from Google Cloud's London (`europe-west2`) endpoint locations table.",
       "source": "script",
-      "lastVerified": "2026-12-08"
+      "lastVerified": "2026-12-21"
     },
     {
       "id": "text-embedding-005",
@@ -158,7 +158,7 @@
       "status": "available",
       "notes": "Parsed live from Google Cloud's London (`europe-west2`) endpoint locations table.",
       "source": "script",
-      "lastVerified": "2026-12-08"
+      "lastVerified": "2026-12-21"
     },
     {
       "id": "text-embedding-004",
@@ -176,7 +176,7 @@
       "status": "available",
       "notes": "Parsed live from Google Cloud's London (`europe-west2`) endpoint locations table.",
       "source": "script",
-      "lastVerified": "2026-12-08"
+      "lastVerified": "2026-12-21"
     },
     {
       "id": "text-multilingual-embedding-002",
@@ -194,7 +194,7 @@
       "status": "available",
       "notes": "Parsed live from Google Cloud's London (`europe-west2`) endpoint locations table.",
       "source": "script",
-      "lastVerified": "2026-12-08"
+      "lastVerified": "2026-12-21"
     },
     {
       "id": "embeddings-for-multimodal",
@@ -213,7 +213,7 @@
       "status": "available",
       "notes": "Parsed live from Google Cloud's London (`europe-west2`) endpoint locations table.",
       "source": "script",
-      "lastVerified": "2026-12-08"
+      "lastVerified": "2026-12-21"
     },
     {
       "id": "chirp-3-hd-voices",
@@ -231,7 +231,7 @@
       "status": "available",
       "notes": "Parsed live from Google Cloud's London (`europe-west2`) endpoint locations table.",
       "source": "script",
-      "lastVerified": "2026-12-08"
+      "lastVerified": "2026-12-21"
     },
     {
       "id": "chirp-3-instant-custom-voice",
@@ -249,9 +249,9 @@
       "status": "available",
       "notes": "Parsed live from Google Cloud's London (`europe-west2`) endpoint locations table.",
       "source": "script",
-      "lastVerified": "2026-12-08"
+      "lastVerified": "2026-12-21"
     }
   ],
-  "lastVerified": "2026-12-08",
+  "lastVerified": "2026-12-21",
   "verifiedBy": "Live HTML table parse of Google Cloud locations page"
 }

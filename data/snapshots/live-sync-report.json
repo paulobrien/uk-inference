@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-14T08:13:09.606Z",
+  "runAt": "2026-12-21T08:11:01.495Z",
   "apply": true,
   "policy": "UK-resident pay-as-you-go (PAYG / On-Demand / Standard Regional) only; excludes provisioned throughput and dedicated clusters.",
   "providers": {
@@ -8,8 +8,8 @@
       "method": "html-table-parse",
       "count": 10,
       "merged": {
-        "changed": false,
-        "applied": false,
+        "changed": true,
+        "applied": true,
         "manualKept": 0,
         "scriptCount": 10,
         "added": [],
@@ -71,11 +71,8 @@
       "status": "ok-report-only",
       "method": "aws-public-pricing-json",
       "note": "AWS CLI not authenticated; reporting On-Demand eu-west-2 pricing catalog SKUs (run `aws configure` + `--apply` for exact single-region model IDs).",
-      "count": 65,
+      "count": 62,
       "sampleModels": [
-        "Claude 3 Haiku (Anthropic)",
-        "Claude 3 Sonnet (Anthropic)",
-        "Claude 3.7 Sonnet (Anthropic)",
         "Claude Fable 5 (Anthropic)",
         "Claude Fable 5.2 (Anthropic)",
         "Claude Haiku 4.5 (Anthropic)",
@@ -92,7 +89,10 @@
         "Claude Sonnet 5 (Anthropic)",
         "Claude Sonnet 5.5 (Anthropic)",
         "DeepSeek V3.1 (DeepSeek)",
-        "DeepSeek v3.2 (DeepSeek)"
+        "DeepSeek v3.2 (DeepSeek)",
+        "Devstral (Mistral AI)",
+        "Embed English (Cohere)",
+        "Embed Multilingual (Cohere)"
       ]
     }
   }
